@@ -47,9 +47,6 @@ export default function Workbench() {
   useEffect(() => { fetch("/api/summary").then((r) => r.json()).then(setSum).catch(() => {}); }, []);
   useEffect(() => { fetch("/api/data").then((r) => r.json()).then((d) => { setData(d); setV(d.draft); }); }, []);
   if (!data || !v) return <div className="card">Loading workbench data…</div>;
-  useEffect(() => { fetch("/api/summary").then((r) => r.json()).then(setSum).catch(() => {}); }, []);
-  useEffect(() => { fetch("/api/data").then((r) => r.json()).then((d) => { setData(d); setV(d.draft); }); }, []);
-  if (!data || !v) return <div className="card">Loading workbench data…</div>;
   const cad = data.cad, policy = data.policy;
 
   const set = (fn) => setV((old) => { const c = clone(old); fn(c); return c; });
