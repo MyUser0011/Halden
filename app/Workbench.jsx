@@ -48,7 +48,6 @@ export default function Workbench() {
 
   const set = (fn) => setV((old) => { const c = clone(old); fn(c); return c; });
   const run = async (key, path) => { setBusy(true); const r = await post(path, v); setRes((o) => ({ ...o, [key]: r })); setBusy(false); };
-   const [sum, setSum] = useState(null);
   const [waiverText, setWaiverText] = useState(null);
   const [patchText, setPatchText] = useState(null);
   const [jsonErr, setJsonErr] = useState("");
