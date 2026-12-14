@@ -48,9 +48,13 @@ export default function Workbench() {
 
   const set = (fn) => setV((old) => { const c = clone(old); fn(c); return c; });
   const run = async (key, path) => { setBusy(true); const r = await post(path, v); setRes((o) => ({ ...o, [key]: r })); setBusy(false); };
+   const [sum, setSum] = useState(null);
   const [waiverText, setWaiverText] = useState(null);
   const [patchText, setPatchText] = useState(null);
   const [jsonErr, setJsonErr] = useState("");
+  useEffect(() => { fetch("/api/summary").then((r) => r.json()).then(setSum).catch(() => {}); }, []);
+  useEffect(() => { fetch("/api/data").then((r) => r.json()).then((d) => { setData(d); setV(d.draft); }); }, []);
+  if (!data || !v) return <div className="card">Loading workbench data…</div>;
   const wText = waiverText === null ? JSON.stringify(v.pcb.waivers, null, 1) : waiverText;
   const pText = patchText === null ? JSON.stringify(v.pcb.patch, null, 1) : patchText;
   const onJson = (kind, text) => {
