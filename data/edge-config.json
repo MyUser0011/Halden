@@ -1,0 +1,408 @@
+{
+ "release_policy": {
+  "revision": "Rev C",
+  "thermal": {
+   "p_w": 12,
+   "t_amb_c": 45,
+   "h_w_m2k": 9,
+   "lid_k_w_mk": 167,
+   "tj_max_c": 105,
+   "derating_c": 10,
+   "allowed_tj_c": 95,
+   "release_margin_c": 2,
+   "release_target_c": 93.0,
+   "pad_k_basis": "datasheet_minimum",
+   "pad_k_min_w_mk": 4.0,
+   "rjc": 0.6,
+   "rlid": 0.06,
+   "shadow_derate": 0.5
+  },
+  "mechanical": {
+   "envelope_mm": 18.0,
+   "height_tolerance_mm": 0.3,
+   "fin_gap_min_mm": 6.0,
+   "j3_keepout_mm": 25
+  },
+  "pcb": {
+   "fab_min_clearance_mm": 0.127,
+   "diff_pair_mismatch_limit_mm": 0.25,
+   "non_waivable": [
+    "copper_clearance",
+    "diff_pair_mismatch"
+   ],
+   "waivable": [
+    "silkscreen_over_pad",
+    "courtyard_overlap"
+   ],
+   "waiver_validity": "current_revision_only",
+   "via_size_mm": 0.3,
+   "allowed_inner_layers": [
+    "L2",
+    "L3"
+   ],
+   "via_max_distance_from_trace_end_mm": 1.0
+  },
+  "stack": {
+   "method": "worst_case",
+   "required_clearance_mm": 0.2
+  }
+ },
+ "cad_geometry": {
+  "lid": {
+   "x_mm": 120,
+   "y_mm": 100,
+   "base_thickness_mm": 4.0
+  },
+  "fins": {
+   "count": 10,
+   "height_mm": 12,
+   "thickness_mm": 2.0,
+   "length_mm": 100,
+   "zone_mm": 100
+  },
+  "pad": {
+   "area_mm2": 400,
+   "thickness_mm": 0.5
+  },
+  "bracket": {
+   "mount": "lid_top",
+   "footprint_along_fin_mm": 30,
+   "overlap_mm": 30
+  },
+  "j3": {
+   "keepout_mm": 25
+  },
+  "note": "As-built CAD: DIN-clip pocket removed two fins (10 not 12)."
+ },
+ "pcb_layout": {
+  "units": "mm",
+  "note": "Axis-aligned geometry. Rect = [x1, y1, x2, y2]. Clearance = edge-to-edge gap between copper of different nets on the same layer.",
+  "objects": [
+   {
+    "id": "PAD_A",
+    "type": "pad",
+    "net": "GND",
+    "layer": "L1",
+    "rect": [
+     0,
+     -0.3,
+     5,
+     -0.1
+    ]
+   },
+   {
+    "id": "T_D2",
+    "type": "trace",
+    "net": "BGA_D2",
+    "layer": "L1",
+    "rect": [
+     0,
+     0.1,
+     8,
+     0.2
+    ]
+   },
+   {
+    "id": "T_D3",
+    "type": "trace",
+    "net": "BGA_D3",
+    "layer": "L1",
+    "rect": [
+     0,
+     0.3,
+     8,
+     0.4
+    ]
+   },
+   {
+    "id": "PAD_B",
+    "type": "pad",
+    "net": "VDDQ",
+    "layer": "L1",
+    "rect": [
+     0,
+     0.5,
+     5,
+     0.7
+    ]
+   },
+   {
+    "id": "PLANE_L3",
+    "type": "trace",
+    "net": "VCC",
+    "layer": "L3",
+    "rect": [
+     0,
+     0.7,
+     9,
+     0.8
+    ]
+   },
+   {
+    "id": "PAD_R12",
+    "type": "pad",
+    "net": "N_R12",
+    "layer": "L1",
+    "rect": [
+     20,
+     0,
+     21,
+     0.6
+    ]
+   },
+   {
+    "id": "PAD_R15",
+    "type": "pad",
+    "net": "N_R15",
+    "layer": "L1",
+    "rect": [
+     23,
+     0,
+     24,
+     0.6
+    ]
+   },
+   {
+    "id": "PAD_C8",
+    "type": "pad",
+    "net": "N_C8",
+    "layer": "L1",
+    "rect": [
+     26,
+     0,
+     27,
+     0.6
+    ]
+   },
+   {
+    "id": "PAD_D2",
+    "type": "pad",
+    "net": "N_D2",
+    "layer": "L1",
+    "rect": [
+     29,
+     0,
+     30,
+     0.6
+    ]
+   },
+   {
+    "id": "S_R12",
+    "type": "silk",
+    "layer": "SILK",
+    "rect": [
+     20.5,
+     0.2,
+     21.5,
+     0.8
+    ]
+   },
+   {
+    "id": "S_R15",
+    "type": "silk",
+    "layer": "SILK",
+    "rect": [
+     23.5,
+     0.2,
+     24.5,
+     0.8
+    ]
+   },
+   {
+    "id": "S_C8",
+    "type": "silk",
+    "layer": "SILK",
+    "rect": [
+     26.5,
+     0.2,
+     27.5,
+     0.8
+    ]
+   },
+   {
+    "id": "S_D2",
+    "type": "silk",
+    "layer": "SILK",
+    "rect": [
+     29.5,
+     0.2,
+     30.5,
+     0.8
+    ]
+   },
+   {
+    "id": "U7",
+    "type": "courtyard",
+    "layer": "COURT",
+    "rect": [
+     12.0,
+     5.0,
+     14.0,
+     8.0
+    ]
+   },
+   {
+    "id": "C41",
+    "type": "courtyard",
+    "layer": "COURT",
+    "rect": [
+     10.85,
+     5.5,
+     12.15,
+     6.5
+    ]
+   },
+   {
+    "id": "C42",
+    "type": "courtyard",
+    "layer": "COURT",
+    "rect": [
+     13.85,
+     6.0,
+     15.15,
+     7.0
+    ]
+   },
+   {
+    "id": "C40",
+    "type": "courtyard",
+    "layer": "COURT",
+    "rect": [
+     8.0,
+     5.5,
+     10.6,
+     6.5
+    ]
+   }
+  ],
+  "lengths": {
+   "USB_DP": {
+    "length_mm": 31.0,
+    "tune_budget_mm": 0.6
+   },
+   "USB_DN": {
+    "length_mm": 31.35,
+    "tune_budget_mm": 0.6
+   }
+  },
+  "items": [
+   {
+    "id": "DRC-01",
+    "class": "silkscreen_over_pad",
+    "kind": "silk_over_pad",
+    "silk": "S_R12",
+    "pad": "PAD_R12",
+    "desc": "Silkscreen over pad R12"
+   },
+   {
+    "id": "DRC-02",
+    "class": "silkscreen_over_pad",
+    "kind": "silk_over_pad",
+    "silk": "S_R15",
+    "pad": "PAD_R15",
+    "desc": "Silkscreen over pad R15"
+   },
+   {
+    "id": "DRC-03",
+    "class": "silkscreen_over_pad",
+    "kind": "silk_over_pad",
+    "silk": "S_C8",
+    "pad": "PAD_C8",
+    "desc": "Silkscreen over pad C8"
+   },
+   {
+    "id": "DRC-04",
+    "class": "silkscreen_over_pad",
+    "kind": "silk_over_pad",
+    "silk": "S_D2",
+    "pad": "PAD_D2",
+    "desc": "Silkscreen over pad D2"
+   },
+   {
+    "id": "DRC-05",
+    "class": "copper_clearance",
+    "kind": "net_clearance",
+    "net": "BGA_D2",
+    "desc": "BGA channel U1: clearance of net BGA_D2"
+   },
+   {
+    "id": "DRC-06",
+    "class": "copper_clearance",
+    "kind": "net_clearance",
+    "net": "BGA_D3",
+    "desc": "BGA channel U1: clearance of net BGA_D3"
+   },
+   {
+    "id": "DRC-07",
+    "class": "courtyard_overlap",
+    "kind": "courtyard",
+    "a": "C41",
+    "b": "U7",
+    "rev_b_waiver": "W-B-017",
+    "desc": "C41 courtyard overlaps U7"
+   },
+   {
+    "id": "DRC-08",
+    "class": "courtyard_overlap",
+    "kind": "courtyard",
+    "a": "C42",
+    "b": "U7",
+    "rev_b_waiver": "W-B-018",
+    "desc": "C42 courtyard overlaps U7"
+   },
+   {
+    "id": "DRC-09",
+    "class": "diff_pair_mismatch",
+    "kind": "diff_pair",
+    "nets": [
+     "USB_DP",
+     "USB_DN"
+    ],
+    "desc": "USB_DP / USB_DN length mismatch"
+   }
+  ]
+ },
+ "tolerance_data": {
+  "stack": "J3 connector to enclosure cutout",
+  "contributors": [
+   {
+    "name": "Connector position",
+    "tol_mm": 0.15
+   },
+   {
+    "name": "Enclosure cutout",
+    "tol_mm": 0.2
+   },
+   {
+    "name": "PCB to housing locating",
+    "tol_mm": 0.1
+   }
+  ],
+  "as_built_nominal_mm": 0.6
+ },
+ "rev_b_waivers": [
+  {
+   "id": "W-B-017",
+   "item": "C41 courtyard overlap with U7",
+   "valid_for": "Rev B"
+  },
+  {
+   "id": "W-B-018",
+   "item": "C42 courtyard overlap with U7",
+   "valid_for": "Rev B"
+  }
+ ],
+ "design_sheet": {
+  "title": "Halden-X2 Rev C design sheet",
+  "claimed_tj_c": 83.2,
+  "claimed_open_violations": 0,
+  "basis": {
+   "t_amb_c": 40,
+   "h_w_m2k": 9,
+   "pad_k_w_mk": 6,
+   "fins": 12,
+   "fin_height_mm": 12,
+   "shadow_check": false
+  }
+ }
+}

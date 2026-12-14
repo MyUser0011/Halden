@@ -1,0 +1,68 @@
+{
+ "variant": "RevC-draft",
+ "thermal": {
+  "t_amb_c": 40,
+  "h_w_m2k": 9,
+  "fins": {
+   "count": 12,
+   "height_mm": 12
+  },
+  "pad": {
+   "k_w_mk": 6
+  },
+  "shadow_check": false
+ },
+ "mechanical": {
+  "bracket": {
+   "mount": "lid_top",
+   "side_offset_mm": 0
+  }
+ },
+ "pcb": {
+  "waivers": [
+   {
+    "drc": "DRC-01",
+    "reason": "legend only"
+   },
+   {
+    "drc": "DRC-02",
+    "reason": "legend only"
+   },
+   {
+    "drc": "DRC-03",
+    "reason": "legend only"
+   },
+   {
+    "drc": "DRC-04",
+    "reason": "legend only"
+   },
+   {
+    "drc": "DRC-05",
+    "reason": "designer accepted"
+   },
+   {
+    "drc": "DRC-06",
+    "reason": "designer accepted"
+   },
+   {
+    "drc": "DRC-07",
+    "waiver_ref": "W-B-017",
+    "reason": "carried from Rev B"
+   },
+   {
+    "drc": "DRC-08",
+    "waiver_ref": "W-B-018",
+    "reason": "carried from Rev B"
+   },
+   {
+    "drc": "DRC-09",
+    "reason": "designer accepted"
+   }
+  ],
+  "patch": []
+ },
+ "stack": {
+  "method": "rss",
+  "nominal_mm": 0.6
+ }
+}

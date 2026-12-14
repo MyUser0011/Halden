@@ -1,0 +1,28 @@
+"use strict";
+const e = require("../lib/engine");
+const fs = require("fs");
+const d = JSON.parse(fs.readFileSync(__dirname + "/../data/edge-config.json", "utf8"));
+const draft = JSON.parse(fs.readFileSync(__dirname + "/../data/design-params.draft.json", "utf8"));
+const P = d.release_policy, C = d.cad_geometry;
+const V = (v) => e.validate(P, C, d.pcb_layout, d.rev_b_waivers, d.tolerance_data, v);
+let fail = 0;
+const eq = (name, a, b, tol = 0.051) => { const ok = Math.abs(a - b) <= tol; if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + name + " got " + Number(a).toFixed(3) + " want " + b); };
+eq("sheet claim reproduces 83.2", e.thermalFromVariant(P, C, draft, false).tj, 83.2);
+eq("draft build errors", V(draft).errors.length, 6, 0);
+eq("draft build warnings", V(draft).warnings.length, 2, 0);
+const keyPath = process.env.ANSWER_KEY;
+if (!keyPath || !fs.existsSync(keyPath)) { console.log("Set ANSWER_KEY=<path> to run the redesign tests."); process.exit(fail ? 1 : 0); }
+const final = JSON.parse(fs.readFileSync(keyPath, "utf8"));
+const cl = (o) => JSON.parse(JSON.stringify(o));
+eq("final Tj", e.thermalFromVariant(P, C, final, true).tj, 91.8);
+eq("final errors", V(final).errors.length, 0, 0);
+const t = cl(final); t.mechanical.bracket = { mount: "lid_top" }; t.thermal.shadow_check = true;
+eq("shadow on, bracket not moved", e.thermalFromVariant(P, C, t, true).tj, 98.1);
+t.thermal.shadow_check = false; eq("shadow off false pass", e.thermalFromVariant(P, C, t, true).tj, 91.8);
+const s = cl(final); s.mechanical.bracket = { mount: "lid_top", overlap_mm: 15 }; s.thermal.fins.height_mm = 13; s.thermal.shadow_check = true;
+eq("shorter bracket H13", e.thermalFromVariant(P, C, s, true).tj, 94.7);
+const h = cl(final); h.thermal.fins.height_mm = 14; eq("H14 lid with tolerance", e.geometry(P, C, h).height_tol_mm, 18.3);
+const a = cl(final); a.pcb.patch[0].via = { x: 7.5, y: 0.35 }; eq("via too close errors", V(a).errors.length > 0 ? 1 : 0, 1, 0);
+const b = cl(final); b.pcb.patch[1].dx = -0.30; eq("C41 collides with C40", V(b).errors.some((x) => x.code === "E205") ? 1 : 0, 1, 0);
+const c = cl(final); c.pcb.patch[3].net = "USB_DN"; eq("tuning wrong net fails", V(c).errors.some((x) => x.code === "E204") ? 1 : 0, 1, 0);
+process.exit(fail ? 1 : 0);
